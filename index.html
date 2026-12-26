@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrepTrack — Трекер подготовки к медицинским процедурам</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- ═══════════════ ШАПКА ═══════════════ -->
+  <header class="header">
+    <div class="header__inner">
+      <div class="header__logo" id="logo-home" title="На главную">
+        <span class="header__logo-icon">✚</span>
+        <span class="header__logo-text">PrepTrack</span>
+      </div>
+      <nav class="header__nav">
+        <button class="header__btn header__btn--back" id="btn-back" style="display:none;">
+          ← Назад
+        </button>
+        <button class="header__btn header__btn--active" id="btn-home">Мои подготовки</button>
+        <button class="header__btn" id="btn-create">＋ Создать</button>
+        <button class="header__btn header__btn--mod" id="btn-moderator">🛡️ Модератор</button>
+      </nav>
+      <div class="header__gender">
+        <label for="gender-select" class="header__gender-label">Пол:</label>
+        <select id="gender-select" class="header__select">
+          <option value="all">Не указан</option>
+          <option value="male">Мужской</option>
+          <option value="female">Женский</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════ РАБОЧАЯ ОБЛАСТЬ ═══════════════ -->
+  <main class="main" id="main-content">
+    <div class="workspace">
+
+      <!-- ЛЕВАЯ ПАНЕЛЬ: Советы в стиле экранов загрузки игр + сводка -->
+      <aside class="tips-sidebar" id="tips-sidebar" aria-label="Рекомендации и советы">
+        <div class="tip-box" id="tip-box">
+          <div class="tip-box__top">
+            <span class="tip-box__badge" id="tip-badge">💡 СОВЕТ #01</span>
+            <span class="tip-box__cat" id="tip-cat">Подготовка</span>
+          </div>
+          <div class="tip-box__body" id="tip-body">
+            <h3 class="tip-box__title" id="tip-title">Загрузка совета…</h3>
+            <p class="tip-box__text" id="tip-text"></p>
+          </div>
+          <div class="tip-box__timer" title="Автосмена совета (пауза при наведении)">
+            <div class="tip-box__timer-bar" id="tip-timer-bar"></div>
+          </div>
+          <div class="tip-box__footer">
+            <span class="tip-box__counter" id="tip-counter">1 / 1</span>
+            <div class="tip-box__controls">
+              <button type="button" class="tip-box__btn" id="tip-prev" title="Предыдущий совет">‹</button>
+              <button type="button" class="tip-box__btn" id="tip-random" title="Случайный совет">🎲</button>
+              <button type="button" class="tip-box__btn tip-box__btn--next" id="tip-next" title="Следующий совет">Далее ›</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Мини-карточка ближайшего ориентира -->
+        <div class="quest-box" id="quest-box"></div>
+      </aside>
+
+      <!-- ПРАВАЯ КОЛОНКА: Экраны SPA -->
+      <div class="workspace__content">
+
+        <!-- Экран 1: Мои подготовки -->
+        <section class="screen" id="screen-home">
+          <div class="container" id="home-content">
+            <!-- Динамический контент -->
+          </div>
+        </section>
+
+        <!-- Экран 2: Создать -->
+        <section class="screen" id="screen-create" style="display:none;">
+          <div class="container">
+            <h1 class="page-title">Новая подготовка</h1>
+
+            <!-- Шаг 1 -->
+            <div class="form-card">
+              <div class="form-card__step">1</div>
+              <div class="form-card__body">
+                <h2 class="form-card__title">Выберите процедуру</h2>
+                <select id="proc-select" class="form-select">
+                  <option value="">— Выберите —</option>
+                </select>
+                <div class="proc-meta" id="proc-meta" style="display:none;"></div>
+                <p class="form-card__desc" id="proc-desc"></p>
+              </div>
+            </div>
+
+            <!-- Шаг 2 -->
+            <div class="form-card">
+              <div class="form-card__step">2</div>
+              <div class="form-card__body">
+                <h2 class="form-card__title">Укажите дату и время процедуры</h2>
+                <div class="form-row">
+                  <input type="date" id="proc-date" class="form-input">
+                  <input type="time" id="proc-time" class="form-input" value="09:00">
+                </div>
+              </div>
+            </div>
+
+            <!-- Шаг 3: Предпросмотр -->
+            <div class="form-card" id="preview-card" style="display:none;">
+              <div class="form-card__step">3</div>
+              <div class="form-card__body">
+                <h2 class="form-card__title">Предпросмотр плана</h2>
+                <ul class="preview-list" id="preview-list"></ul>
+              </div>
+            </div>
+
+            <button class="btn btn--primary btn--wide" id="btn-submit" disabled>Создать подготовку</button>
+          </div>
+        </section>
+
+        <!-- Экран 3: Карточка подготовки -->
+        <section class="screen" id="screen-detail" style="display:none;">
+          <div class="container" id="detail-content">
+            <!-- Динамический контент -->
+          </div>
+        </section>
+
+        <!-- Экран 4: Кабинет модератора -->
+        <section class="screen" id="screen-moderator" style="display:none;">
+          <div class="container" id="moderator-content">
+            <!-- Динамический контент кабинета модератора -->
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══════════════ МОДАЛЬНОЕ ОКНО ═══════════════ -->
+  <div class="modal-overlay" id="modal-overlay" style="display:none;">
+    <div class="modal">
+      <div class="modal__icon" id="modal-icon">⚠️</div>
+      <h3 class="modal__title" id="modal-title">Удалить подготовку?</h3>
+      <p class="modal__text" id="modal-text">Это действие нельзя отменить. Все отметки будут потеряны.</p>
+      <div class="modal__actions">
+        <button class="btn btn--secondary" id="modal-cancel">Отмена</button>
+        <button class="btn btn--danger" id="modal-confirm">Удалить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ УВЕДОМЛЕНИЯ (TOAST) ═══════════════ -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ═══════════════ ФУТЕР ═══════════════ -->
+  <footer class="footer">
+    <p>Учебный проект, не заменяет консультацию врача</p>
+  </footer>
+
+  <!-- ═══════════════ СКРИПТЫ ═══════════════ -->
+  <script src="js/procedures.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
